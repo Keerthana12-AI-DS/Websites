@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+</head>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+    #zero{
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+        margin-top: 200px;
+        font-size: larger;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: medium;
+        cursor: pointer;
+    }
+    #one, #two, #three {
+        justify-content: center;
+        text-align: center;
+        margin-top: 100px;
+    }
+    ul {
+        list-style: none;
+    }
+    li{
+        margin: 10px 250px;
+        font-size: large;
+        cursor: pointer;
+        display: flex;
+        border: 1px solid rgb(234, 232, 232);
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        padding: 15px;
+        border-radius: 5px;
+    }
+    .wrg{
+        background-color: #dd7979;
+       
+    }
+    .crt{
+        background-color: #7ce694;
+        border-color: #c3e6cb;
+    }
+    #result {
+        text-align: center;
+        margin-top: 150px;
+    }
+    #timer {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        font-size: 18px;
+        background-color: #f0f0f0;
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    }
+
+</style>
+<body>
+
+    <div id="zero">
+        <h2>Quiz Application</h2>
+        <p>This is a simple quiz application.</p>
+        <button id="startQuiz">Start Quiz</button>
+    </div>
+
+    <div id="one" hidden>
+        <h2>Which keyword is used to declare a variable in JavaScript?</h2>
+        <ul>
+            <li>A) var</li>
+            <li>B) let</li>
+            <li>C) const</li>
+            <li class="ans">D) All of the above</li>
+        </ul>    
+    </div>
+  
+
+    
+    <div id="two" hidden>
+        <h2>What does HTML stand for?</h2>
+        <ul>
+            <li>A) Hyper Trainer Marking Language</li>
+            <li class="ans">B) Hyper Text Markup Language</li>
+            <li>C) Hyper Text Marketing Language</li>
+            <li>D) Hyper Text Markup Leveler</li>
+        </ul>
+    </div>
+
+    <div id="three" hidden>
+        <h2>Which company developed the Java programming language?</h2>
+        <ul>
+            <li>A) Microsoft</li>
+            <li class="ans">B) Sun Microsystems</li>
+            <li>C) Apple</li>
+            <li>D) IBM</li>
+        </ul>
+    </div>
+
+    <div id="result" hidden>
+        <h2 id="score">Your Score: </h2>
+        <p>Thank you for participating in the quiz!</p>
+    </div>
+
+    <div id="timer">
+        Time left: <span id="time">50</span>s
+    </div>
+
+
+    <script>
+        const zero=document.getElementById('zero');
+        const start=document.getElementById('startQuiz');
+        const one=document.getElementById('one');
+        const two=document.getElementById('two');
+        const three=document.getElementById('three');
+        const result=document.getElementById('result');
+        let score=0;
+
+        start.addEventListener('click',()=>{
+            one.hidden = false;
+            zero.hidden = true;
+        });
+
+        one.addEventListener("click",(e)=>
+        {
+            if(e.target.tagName==="LI"){
+
+                if (e.target.classList.contains("ans")){
+                    e.target.classList.add("crt");
+                    score=score+1;
+                }
+                else{
+                    e.target.classList.add("wrg");
+                    score=score+0;
+                }
+                setTimeout(()=>{
+                    one.hidden=true;
+                    two.hidden=false;   
+                },1000);               
+            }
+        });
+
+        two.addEventListener("click",(e)=>{
+            if(e.target.tagName==="LI"){
+
+                if (e.target.classList.contains("ans")){
+                    e.target.classList.add("crt");
+                    score=score+1;
+                }
+                else{
+                    e.target.classList.add("wrg"); 
+                    score=score+0; 
+                }
+                setTimeout(() => {
+                    two.hidden = true;
+                    three.hidden = false;
+                }, 1000);
+            }
+        });
+
+        three.addEventListener("click",(e)=>{
+            if(e.target.tagName==="LI"){
+
+                if(e.target.classList.contains("ans")){
+                    e.target.classList.add("crt");
+                    score=score+1;
+                }
+                else{
+                    e.target.classList.add("wrg");
+                    score=score+0;
+                }
+                setTimeout(() => {
+                    three.hidden = true;
+                    result.hidden = false;
+
+                    document.getElementById("score").innerText = `Your Score: ${score}`;
+
+                }, 1000);
+            }
+        });
+
+        let time = 50; // seconds
+        const timeDisplay = document.getElementById("time");
+
+        const timer = setInterval(() => {
+            time--;
+            timeDisplay.textContent = time;
+
+            if (time <= 0) {
+                clearInterval(timer);
+                alert("Time's up!");
+            }
+        }, 1000);
+
+
+    </script>
+    
+</body>
+</html>
